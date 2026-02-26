@@ -1,0 +1,110 @@
+---
+title: Changelog
+description: Version history and recent updates to The Great Awakening platform, highlighting new features and improvements.
+---
+
+## Recent Updates
+
+<Callout kind="info">
+Stay up to date with the latest improvements to The Great Awakening. Check your app version in the settings menu and update via the dashboard.
+</Callout>
+
+<Update label="2024-10-15" description="v2.1.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added **Begin** module with interactive Gospel lessons based on the Gospel of John
+- Introduced community forums for **Belong** stage discussions
+- New daily Scripture notifications for **Rooted** users
+
+## Improvements
+
+- Enhanced mobile responsiveness for the Discipleship Journey tracker
+- Faster loading times for Bible study resources
+
+## Bug Fixes
+
+- Fixed sync issues in progress tracking across devices
+- Resolved notification delivery delays
+
+</Update>
+
+<Update label="2024-09-20" description="v2.0.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Launched **Multiply** stage with disciple-making tools and mission templates
+- Integrated video teachings from Jesus-centered lessons
+- Personal dashboard for tracking your journey from **Begin** to **Multiply**
+
+## Breaking Changes
+
+- Updated API endpoints for journey progress; migrate using the new `/v2/journey` path
+- Removed legacy **Grow** module; content merged into **Rooted**
+
+## Bug Fixes
+
+- Corrected audio playback in Scripture readings
+- Fixed sharing links for community groups
+
+</Update>
+
+<Update label="2024-08-10" description="v1.5.0" tags={["bugfix", "improvement"]}>
+
+## Improvements
+
+- Optimized search for Scripture references and topics
+- Added dark mode support for late-night study sessions
+
+## Bug Fixes
+
+- Patched authentication flow for **Begin** registration
+- Stabilized group chat in **Belong** communities
+
+</Update>
+
+## Upcoming Roadmap
+
+<Columns cols={3}>
+  <Card title="Q4 2024" icon="zap" href="https://thegreatawakening.com/roadmap">
+    AI-powered Scripture insights and personalized devotionals.
+  </Card>
+  <Card title="Q1 2025" icon="book-open" href="https://thegreatawakening.com/roadmap">
+    Live group studies and advanced **Multiply** coaching tools.
+  </Card>
+  <Card title="Ongoing" icon="users" href="https://thegreatawakening.com/feedback">
+    Community-voted features from your feedback.
+  </Card>
+</Columns>
+
+## How to Update
+
+<Steps>
+  <Step title="Check Version" icon="info">
+    Open your dashboard and navigate to Settings {`>`} About.
+  </Step>
+  <Step title="Download Update" icon="download">
+    Visit [thegreatawakening.com/update](https://thegreatawakening.com/update) for the latest installer.
+  </Step>
+  <Step title="Restart App" icon="refresh-cw">
+    Apply changes and restart to activate new features.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+Submit feedback or report issues via the in-app form to help shape future releases.
+</Callout>
+
+<Expandable title="Detailed Migration Guide" default-open="false">
+For v2.0.0 breaking changes, update your integration scripts:
+
+````javascript
+// Old endpoint (deprecated)
+fetch('https://api.thegreatawakening.com/v1/journey')
+
+// New endpoint
+fetch('https://api.thegreatawakening.com/v2/journey', {
+  headers: { Authorization: `Bearer ${YOUR_TOKEN}` }
+})
+````
+</Expandable>
